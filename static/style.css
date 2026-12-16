@@ -1,1 +1,17 @@
-
+:root{color-scheme:light;--paper:#fcf7ee;--card:#fffdf8;--ink:#28251f;--muted:#65594d;--line:#ded3c5;--accent:#285444;--soft:#e9f2e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+.top{max-width:900px;margin:auto;padding:1.1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font:700 1.3rem Georgia,serif;text-decoration:none;color:var(--ink)}.brand em{color:var(--accent)}
+.panel{margin:1rem auto 3rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(1.2rem,5vw,3rem);width:calc(100% - 2rem)}
+.auth{max-width:480px}.chat{max-width:860px}h1{font:700 clamp(2.2rem,6vw,3.5rem)/1.04 Georgia,serif;margin:.25rem 0 .8rem}
+.eyebrow{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:750}.muted{color:var(--muted)}
+a{color:var(--accent)}label{display:block;font-weight:650;margin-bottom:.25rem}input,button{font:inherit;border-radius:10px}
+input:not([type=hidden]){border:1px solid var(--line);background:white;color:var(--ink);padding:.68rem .8rem;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8a5d47;outline-offset:3px}
+button{cursor:pointer;padding:.62rem .85rem;border:1px solid transparent;line-height:1.25}button:disabled{opacity:.65;cursor:wait}
+.primary{background:var(--accent);color:white;font-weight:700}.secondary{background:transparent;border-color:var(--line);color:var(--ink)}
+.auth form{display:grid;gap:.52rem}.auth form .primary{margin-top:.45rem}.error{color:#812b22}.suggestions,.composer{display:flex;gap:.55rem}.suggestions{flex-wrap:wrap;margin:1.25rem 0}
+.composer input{min-width:0}.fine{font-size:.82rem}.bubble{margin:.7rem 0;padding:.75rem 1rem;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.user{background:var(--soft);margin-left:clamp(0rem,8vw,5rem)}.bubble.assistant{border:1px solid var(--line)}
+.recipe{margin-top:.8rem;padding:.8rem;border:1px solid var(--line);border-radius:10px;white-space:normal}.recipe h3,.recipe p{margin:.3rem 0}.steps{white-space:pre-line}
+@media(max-width:430px){.panel{margin-top:.4rem}.composer{flex-wrap:wrap}.composer button{width:100%}}
