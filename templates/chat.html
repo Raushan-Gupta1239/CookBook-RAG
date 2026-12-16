@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block head %}<meta name="csrf-token" content="{{ csrf }}"><script defer src="{{ url_for('static',filename='chat.js') }}"></script>{% endblock %}
+{% block top %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button class="secondary">Sign out</button></form>{% endblock %}
+{% block body %}
+<main class="chat panel">
+  <p class="eyebrow">{{ mode }} · {{ count }} recipes</p>
+  <h1>What’s in your kitchen?</h1>
+  <p class="muted">Ask for a recipe by name or tell me what ingredients you have. Each search starts fresh.</p>
+  <div class="suggestions" aria-label="Try an example">
+    {% for prompt in prompts %}<button type="button" class="secondary suggestion" data-question="{{ prompt }}">{{ prompt }}</button>{% endfor %}
+  </div>
+  <section id="messages" role="log" aria-label="Recipe conversation" aria-live="polite"></section>
+  <form id="chat-form">
+    <label for="question">Your question</label>
+    <div class="composer"><input id="question" name="question" maxlength="500" placeholder="What can I make with chickpeas?" required><button class="primary" id="send">Search</button></div>
+  </form>
+  <p class="muted fine">Recipe matches are suggestions. Double-check ingredients, allergens and cooking instructions in the source.</p>
+</main>
+{% endblock %}

@@ -1,1 +1,21 @@
-
+{% extends "base.html" %}
+{% block title %}{{ "Create account" if registering else "Sign in" }} · Cookbook Chat{% endblock %}
+{% block body %}
+<main class="auth panel">
+  <p class="eyebrow">YOUR COOKBOOK ASSISTANT</p>
+  <h1>{{ "Make an account" if registering else "Welcome back" }}</h1>
+  <p class="muted">Find a recipe from the ingredients you already have.</p>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" required minlength="3" maxlength="32" autocomplete="username" autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required maxlength="128"
+      autocomplete="{{ 'new-password' if registering else 'current-password' }}"{% if registering %} minlength="10"{% endif %}>
+    {% if registering %}<small class="muted">At least 10 characters.</small>{% endif %}
+    <button class="primary">{{ "Create account" if registering else "Sign in" }}</button>
+  </form>
+  <p>{% if registering %}Already registered? <a href="/login">Sign in</a>{% else %}New here? <a href="/register">Create an account</a>{% endif %}</p>
+</main>
+{% endblock %}
